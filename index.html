@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGN Audio | RGN Laboratory</title>
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Chakra+Petch:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #080808;
+        color: #f4f4f4;
+        font:
+          17px/1.6 "Chakra Petch",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family: Orbitron, sans-serif;
+        line-height: 1.15;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      p {
+        color: #aaa;
+      }
+      :focus-visible {
+        outline: 3px solid #888;
+        outline-offset: 3px;
+      }
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 5vw;
+        position: sticky;
+        top: 0;
+        background: #080808dd;
+        border-bottom: 1px solid #ffffff26;
+        z-index: 2;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      header {
+        min-height: 92vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 50px 5vw;
+      }
+      .disc {
+        width: min(440px, 84vw);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        position: relative;
+        perspective: 900px;
+      }
+      .disc i {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: repeating-radial-gradient(
+          circle,
+          #0000 0 5px,
+          #ffffff20 6px 7px
+        );
+        -webkit-mask: radial-gradient(closest-side, #0000 70%, #000 71%);
+        mask: radial-gradient(closest-side, #0000 70%, #000 71%);
+      }
+      .disc i + i {
+        background: conic-gradient(
+          #0000,
+          #fff6,
+          #0000 25%,
+          #0000 50%,
+          #fff6,
+          #0000 75%
+        );
+        mix-blend-mode: overlay;
+        animation: spin 6s linear infinite;
+      }
+      .disc img {
+        width: 62%;
+        height: 62%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 28px #fff6);
+        transition: transform 0.15s;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 7vw, 4.8rem);
+        text-shadow: 0 0 28px #fff6;
+        margin: 28px 0 12px;
+      }
+      .btn {
+        font:
+          500 0.8rem Orbitron,
+          sans-serif;
+        color: #f4f4f4;
+        background: #080808;
+        border: 1px solid #888;
+        border-radius: 40px;
+        padding: 12px 20px;
+        cursor: pointer;
+        display: inline-block;
+        transition: 0.25s;
+      }
+      .btn:hover,
+      .btn[aria-pressed="true"] {
+        background: #fff;
+        color: #000;
+      }
+      header .btn {
+        margin-top: 20px;
+      }
+      section {
+        max-width: 1150px;
+        margin: auto;
+        padding: 80px 5vw;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+        margin-bottom: 22px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 20px 0;
+      }
+      #scope {
+        display: block;
+        width: 100%;
+        height: 180px;
+        background: #000;
+        border: 1px solid #ffffff55;
+      }
+      .keys {
+        display: flex;
+        height: 200px;
+        margin-top: 14px;
+        gap: 3px;
+      }
+      .keys button {
+        flex: 1;
+        min-width: 0;
+        background: linear-gradient(#ddd, #fff);
+        border: 0;
+        border-radius: 0 0 8px 8px;
+        color: #000;
+        font:
+          600 14px "Chakra Petch",
+          sans-serif;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 12px;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .keys button.on {
+        background: #777;
+        transform: translateY(5px);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        border: 1px solid #ffffff30;
+        background: #0c0c0cee;
+        padding: 28px;
+        border-radius: 18px;
+        transition: 0.3s;
+      }
+      .card:first-child {
+        grid-column: 1/-1;
+      }
+      .card:hover {
+        border-color: #fff;
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px #ffffff1c;
+      }
+      h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      footer {
+        border-top: 1px solid #ffffff26;
+        padding: 36px 5vw;
+        color: #999;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <nav>
+      <a class="brand" href="#top"><img src="logo.png" alt="" />RGN Audio</a
+      ><a href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+    <header id="top">
+      <div class="disc">
+        <i></i><i></i><img id="logo" src="logo.png" alt="RGN Audio emblem" />
+      </div>
+      <h1>RGN Audio</h1>
+      <p>Music production, sound engineering and audio technologies.</p>
+      <a class="btn" href="#synth">Play the synth</a>
+    </header>
+    <section id="synth">
+      <h2>Pocket synth</h2>
+      <p>
+        Tap the keys, or press A, S, D, F, G, H, J and K. Choose a waveform to
+        change the tone.
+      </p>
+      <div class="tabs"></div>
+      <canvas
+        id="scope"
+        role="img"
+        aria-label="Live waveform of the synth"
+      ></canvas>
+      <div class="keys"></div>
+    </section>
+    <section>
+      <h2>What we make</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Original music composition</h3>
+          <p>New themes, scores and tracks.</p>
+        </article>
+        <article class="card">
+          <h3>Music production and mastering</h3>
+          <p>Arranging, mixing and polishing for release.</p>
+        </article>
+        <article class="card">
+          <h3>Sound design and effects</h3>
+          <p>Sounds for films, games and interfaces.</p>
+        </article>
+        <article class="card">
+          <h3>Digital audio processing</h3>
+          <p>Filtering, analysing and transforming signals.</p>
+        </article>
+        <article class="card">
+          <h3>Podcasts and audiobooks</h3>
+          <p>Spoken stories and ideas, recorded clearly.</p>
+        </article>
+        <article class="card">
+          <h3>Audio programming and synthesis</h3>
+          <p>Building instruments and audio tools in code.</p>
+        </article>
+        <article class="card">
+          <h3>Speech and voice technologies</h3>
+          <p>Recognition, synthesis and voice interfaces.</p>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <span>© 2026 RGN Laboratory. All rights reserved.</span
+      ><a href="https://github.com/RGN-Laboratory">GitHub</a>
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      const sc = $("#scope"),
+        s = sc.getContext("2d"),
+        cv = $("#bg"),
+        c = cv.getContext("2d"),
+        tabs = $(".tabs"),
+        keys = $(".keys");
+      const NOTES = [
+        ["C", 261.63, "a"],
+        ["D", 293.66, "s"],
+        ["E", 329.63, "d"],
+        ["F", 349.23, "f"],
+        ["G", 392, "g"],
+        ["A", 440, "h"],
+        ["B", 493.88, "j"],
+        ["C", 523.25, "k"],
+      ];
+      let ac,
+        out,
+        an,
+        data,
+        type = "sine",
+        W,
+        H,
+        w,
+        h,
+        mx = 0;
+      function play(i) {
+        if (!ac) {
+          ac = new (window.AudioContext || window.webkitAudioContext)();
+          out = ac.createGain();
+          an = ac.createAnalyser();
+          out.gain.value = 0.5;
+          out.connect(an);
+          an.connect(ac.destination);
+          data = new Uint8Array(an.fftSize);
+          if (still) setInterval(scope, 60);
+        }
+        ac.resume();
+        const o = ac.createOscillator(),
+          g = ac.createGain(),
+          t = ac.currentTime;
+        o.type = type;
+        o.frequency.value = NOTES[i][1];
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.exponentialRampToValueAtTime(0.35, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+        o.connect(g);
+        g.connect(out);
+        o.start(t);
+        o.stop(t + 1);
+        const k = keys.children[i];
+        k.classList.add("on");
+        setTimeout(() => k.classList.remove("on"), 160);
+      }
+      NOTES.forEach(([n, , key], i) => {
+        const b = document.createElement("button");
+        b.textContent = n;
+        b.setAttribute("aria-label", `Note ${n}, key ${key}`);
+        b.onpointerdown = () => play(i);
+        b.onclick = (e) => {
+          if (e.detail === 0) play(i);
+        };
+        keys.append(b);
+      });
+      addEventListener("keydown", (e) => {
+        const i = NOTES.findIndex((n) => n[2] === e.key.toLowerCase());
+        if (i >= 0 && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey)
+          play(i);
+      });
+      for (const k of ["sine", "square", "sawtooth", "triangle"]) {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.textContent = k;
+        b.setAttribute("aria-pressed", k === type);
+        b.onclick = () => {
+          type = k;
+          [...tabs.children].forEach((x) =>
+            x.setAttribute("aria-pressed", x === b),
+          );
+        };
+        tabs.append(b);
+      }
+      function scope() {
+        s.clearRect(0, 0, w, h);
+        s.strokeStyle = "#fff";
+        s.lineWidth = 2;
+        s.beginPath();
+        if (an) an.getByteTimeDomainData(data);
+        for (let x = 0; x <= w; x++)
+          s.lineTo(
+            x,
+            data
+              ? h / 2 + ((data[(x * 2) % data.length] - 128) / 128) * h * 1.6
+              : h / 2,
+          );
+        s.stroke();
+      }
+      function frame(t) {
+        scope();
+        c.clearRect(0, 0, W, H);
+        for (let j = 0; j < 4; j++) {
+          c.strokeStyle = `rgba(255,255,255,${0.04 + j * 0.03})`;
+          c.beginPath();
+          const base = H * (0.3 + j * 0.18) - ((scrollY * (j + 1) * 0.04) % 60);
+          for (let x = 0; x <= W; x += 6)
+            c.lineTo(
+              x,
+              base +
+                Math.sin(
+                  x / (90 + j * 40) + t / (900 - j * 120) + mx * (j + 1),
+                ) *
+                  (20 + j * 12) *
+                  Math.sin(x / 300 + t / 2000),
+            );
+          c.stroke();
+        }
+        if (!still) requestAnimationFrame(frame);
+      }
+      function size() {
+        W = cv.width = innerWidth;
+        H = cv.height = innerHeight;
+        w = sc.width = sc.clientWidth;
+        h = sc.height = sc.clientHeight;
+        if (still) frame(0);
+      }
+      addEventListener("resize", size);
+      size();
+      if (!still) {
+        requestAnimationFrame(frame);
+        addEventListener("pointermove", (e) => {
+          mx = e.clientX / W - 0.5;
+          const my = e.clientY / H - 0.5;
+          $("#logo").style.transform =
+            `rotateY(${mx * 28}deg) rotateX(${-my * 28}deg)`;
+        });
+      }
+    </script>
+  </body>
+</html>
